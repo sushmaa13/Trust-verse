@@ -1,0 +1,2918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustVerse - Trust-Based Community Platform</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --trust-primary: #0A4D3C;
+            --trust-secondary: #2D7A67;
+            --trust-accent: #4ECDC4;
+            --trust-warning: #FF6B6B;
+            --trust-bg: #F8FAF9;
+            --trust-surface: #FFFFFF;
+            --trust-text: #1A1A1A;
+            --trust-text-secondary: #6B7280;
+            --trust-border: #E5E7EB;
+            --trust-gradient: linear-gradient(135deg, #0A4D3C 0%, #2D7A67 100%);
+            --trust-glow: rgba(78, 205, 196, 0.2);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--trust-bg);
+            color: var(--trust-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+        }
+
+        .app-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Landing Page Styles */
+        .landing-hero {
+            min-height: 100vh;
+            background: var(--trust-gradient);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .landing-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(78, 205, 196, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .hero-logo {
+            font-size: 4rem;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #FFFFFF 0%, #4ECDC4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(78, 205, 196, 0.5)); }
+            50% { filter: drop-shadow(0 0 20px rgba(78, 205, 196, 0.8)); }
+        }
+
+        .hero-tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Syne', sans-serif;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--trust-primary);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid white;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--trust-surface);
+            border-bottom: 1px solid var(--trust-border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .navbar-logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--trust-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--trust-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--trust-secondary);
+        }
+
+        .nav-link.active {
+            color: var(--trust-primary);
+            font-weight: 600;
+        }
+
+        /* Auth Pages */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #F8FAF9 0%, #E8F5F2 100%);
+        }
+
+        .auth-card {
+            background: var(--trust-surface);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .auth-subtitle {
+            color: var(--trust-text-secondary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--trust-text);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--trust-border);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--trust-accent);
+            box-shadow: 0 0 0 3px var(--trust-glow);
+        }
+
+        .form-input.error,
+        .form-select.error {
+            border-color: var(--trust-warning);
+        }
+
+        .error-message {
+            color: var(--trust-warning);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--trust-border);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* Main Content Layout */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 1200px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar, .right-panel { display: none; }
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--trust-surface);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .sidebar-link {
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--trust-text);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .sidebar-link:hover {
+            background: var(--trust-bg);
+            color: var(--trust-primary);
+        }
+
+        .sidebar-link.active {
+            background: var(--trust-gradient);
+            color: white;
+        }
+
+        .sidebar-icon {
+            font-size: 1.25rem;
+        }
+
+        /* Feed Tabs */
+        .feed-tabs {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 2px solid var(--trust-border);
+            margin-bottom: 2rem;
+            background: var(--trust-surface);
+            padding: 1rem;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .feed-tab {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--trust-text-secondary);
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .feed-tab:hover {
+            color: var(--trust-text);
+        }
+
+        .feed-tab.active {
+            color: var(--trust-primary);
+            border-bottom-color: var(--trust-primary);
+        }
+
+        /* Warning Banner */
+        .warning-banner {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .warning-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Post Card */
+        .post-card {
+            background: var(--trust-surface);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .post-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .post-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 3rem;
+            font-weight: 800;
+            opacity: 0.03;
+            pointer-events: none;
+            font-family: 'Syne', sans-serif;
+            z-index: 0;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .post-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--trust-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .post-user-info {
+            flex: 1;
+        }
+
+        .post-username {
+            font-weight: 600;
+            color: var(--trust-text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .verified-badge {
+            background: var(--trust-accent);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.125rem 0.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .trust-score {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: var(--trust-gradient);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.125rem 0.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .post-meta {
+            color: var(--trust-text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .post-content {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .post-image {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .visibility-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .visibility-public {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .visibility-men {
+            background: #E3F2FD;
+            color: #1565C0;
+        }
+
+        .visibility-women {
+            background: #FCE4EC;
+            color: #C2185B;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--trust-border);
+            position: relative;
+            z-index: 1;
+        }
+
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: var(--trust-text-secondary);
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .post-action:hover {
+            color: var(--trust-primary);
+        }
+
+        .post-action.liked {
+            color: #FF6B6B;
+        }
+
+        /* Create Post */
+        .create-post-card {
+            background: var(--trust-surface);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+
+        .create-post-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .post-textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 1rem;
+            border: 2px solid var(--trust-border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'DM Sans', sans-serif;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        .post-textarea:focus {
+            outline: none;
+            border-color: var(--trust-accent);
+            box-shadow: 0 0 0 3px var(--trust-glow);
+        }
+
+        .post-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        /* Communities */
+        .communities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .community-card {
+            background: var(--trust-surface);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .community-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .community-banner {
+            height: 120px;
+            background: var(--trust-gradient);
+            position: relative;
+        }
+
+        .community-content {
+            padding: 1.5rem;
+        }
+
+        .community-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--trust-surface);
+            border: 4px solid var(--trust-surface);
+            border-radius: 16px;
+            margin-top: -40px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .community-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .community-description {
+            color: var(--trust-text-secondary);
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .community-stats {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: var(--trust-text-secondary);
+        }
+
+        .community-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        /* Messages */
+        .messages-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 0;
+            height: calc(100vh - 80px);
+            background: var(--trust-surface);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        @media (max-width: 768px) {
+            .messages-container {
+                grid-template-columns: 1fr;
+            }
+            .message-list {
+                display: none;
+            }
+        }
+
+        .message-list {
+            border-right: 1px solid var(--trust-border);
+            overflow-y: auto;
+        }
+
+        .message-list-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--trust-border);
+            background: var(--trust-bg);
+        }
+
+        .message-list-title {
+            font-size: 1.5rem;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .conversation-item {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--trust-border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .conversation-item:hover {
+            background: var(--trust-bg);
+        }
+
+        .conversation-item.active {
+            background: var(--trust-gradient);
+            color: white;
+        }
+
+        .conversation-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--trust-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-family: 'Syne', sans-serif;
+            flex-shrink: 0;
+        }
+
+        .conversation-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .conversation-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .conversation-preview {
+            font-size: 0.875rem;
+            opacity: 0.7;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .conversation-time {
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .chat-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--trust-border);
+            background: var(--trust-bg);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chat-user-info {
+            flex: 1;
+        }
+
+        .chat-username {
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        .chat-status {
+            font-size: 0.875rem;
+            color: var(--trust-text-secondary);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 0.875rem 1.25rem;
+            border-radius: 18px;
+            position: relative;
+        }
+
+        .message-sent {
+            align-self: flex-end;
+            background: var(--trust-gradient);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-received {
+            align-self: flex-start;
+            background: var(--trust-bg);
+            color: var(--trust-text);
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.25rem;
+        }
+
+        .chat-input-area {
+            padding: 1.5rem;
+            border-top: 1px solid var(--trust-border);
+            background: var(--trust-bg);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.875rem 1.25rem;
+            border: 2px solid var(--trust-border);
+            border-radius: 24px;
+            font-size: 1rem;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--trust-accent);
+        }
+
+        .send-button {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--trust-gradient);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .send-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Profile */
+        .profile-header {
+            background: var(--trust-gradient);
+            padding: 3rem 2rem;
+            border-radius: 16px;
+            color: white;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        }
+
+        .profile-info {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: white;
+            color: var(--trust-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 800;
+            font-family: 'Syne', sans-serif;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-details {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .profile-bio {
+            margin-bottom: 1rem;
+            opacity: 0.95;
+        }
+
+        .profile-badges {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge-verified {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .badge-score {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .profile-stats {
+            background: var(--trust-surface);
+            border-radius: 16px;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--trust-primary);
+            font-family: 'Syne', sans-serif;
+        }
+
+        .stat-label {
+            color: var(--trust-text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Verification */
+        .verification-container {
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .verification-card {
+            background: var(--trust-surface);
+            border-radius: 16px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .verification-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .verification-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .verification-description {
+            color: var(--trust-text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .gender-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .gender-option {
+            padding: 2rem;
+            border: 3px solid var(--trust-border);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .gender-option:hover {
+            border-color: var(--trust-accent);
+            background: var(--trust-bg);
+        }
+
+        .gender-option.selected {
+            border-color: var(--trust-primary);
+            background: linear-gradient(135deg, rgba(10, 77, 60, 0.05) 0%, rgba(45, 122, 103, 0.05) 100%);
+        }
+
+        .gender-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-area {
+            border: 3px dashed var(--trust-border);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .upload-area:hover {
+            border-color: var(--trust-accent);
+            background: var(--trust-bg);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--trust-text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .success-checkmark {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Right Panel */
+        .right-panel {
+            position: sticky;
+            top: 100px;
+        }
+
+        .trending-card {
+            background: var(--trust-surface);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 1.5rem;
+        }
+
+        .trending-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .trending-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--trust-border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .trending-item:last-child {
+            border-bottom: none;
+        }
+
+        .trending-item:hover {
+            color: var(--trust-primary);
+        }
+
+        .trending-topic {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .trending-count {
+            font-size: 0.875rem;
+            color: var(--trust-text-secondary);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .navbar-menu {
+                display: none;
+            }
+
+            .hero-logo {
+                font-size: 2.5rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.25rem;
+            }
+
+            .main-container {
+                padding: 1rem;
+            }
+
+            .profile-info {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-name {
+                font-size: 1.5rem;
+            }
+
+            .gender-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Utility Classes */
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // Local Storage Keys
+        const STORAGE_KEYS = {
+            USER: 'trustverse_user',
+            POSTS: 'trustverse_posts',
+            MESSAGES: 'trustverse_messages',
+            COMMUNITIES_JOINED: 'trustverse_communities_joined'
+        };
+
+        // Helper Functions
+        const saveToStorage = (key, data) => {
+            try {
+                localStorage.setItem(key, JSON.stringify(data));
+            } catch (e) {
+                console.error('Storage error:', e);
+            }
+        };
+
+        const getFromStorage = (key, defaultValue = null) => {
+            try {
+                const item = localStorage.getItem(key);
+                return item ? JSON.parse(item) : defaultValue;
+            } catch (e) {
+                console.error('Storage error:', e);
+                return defaultValue;
+            }
+        };
+
+        const generateId = () => Date.now() + Math.random();
+
+        const formatTimestamp = (date) => {
+            const now = new Date();
+            const diff = now - date;
+            const minutes = Math.floor(diff / 60000);
+            const hours = Math.floor(diff / 3600000);
+            const days = Math.floor(diff / 86400000);
+
+            if (minutes < 1) return 'Just now';
+            if (minutes < 60) return `${minutes}m ago`;
+            if (hours < 24) return `${hours}h ago`;
+            if (days < 7) return `${days}d ago`;
+            return date.toLocaleDateString();
+        };
+
+        // Mock Data
+        const MOCK_DATA = {
+            currentUser: {
+                id: 1,
+                username: 'sarah_chen',
+                displayName: 'Sarah Chen',
+                gender: 'female',
+                trustScore: 87,
+                bio: 'Tech enthusiast | Community builder | Always learning',
+                verified: true,
+                postsCount: 342,
+                followersCount: 1248,
+                followingCount: 567,
+                communitiesCount: 12
+            },
+            posts: [
+                {
+                    id: 1,
+                    userId: 1,
+                    username: 'sarah_chen',
+                    displayName: 'Sarah Chen',
+                    trustScore: 87,
+                    verified: true,
+                    content: 'Just joined an amazing community discussion about sustainable tech! The level of insight here is incredible. This is what trust-based platforms should be about. 🌱',
+                    timestamp: '2h ago',
+                    visibility: 'public',
+                    commentsEnabled: true,
+                    likes: 234,
+                    comments: 45,
+                    shares: 12,
+                    liked: false
+                },
+                {
+                    id: 2,
+                    userId: 2,
+                    username: 'alex_morgan',
+                    displayName: 'Alex Morgan',
+                    trustScore: 92,
+                    verified: true,
+                    content: 'What are your thoughts on work-life balance in tech? I feel like we need more honest conversations about this.',
+                    timestamp: '5h ago',
+                    visibility: 'public',
+                    commentsEnabled: true,
+                    sameGenderComments: false,
+                    likes: 567,
+                    comments: 123,
+                    shares: 34,
+                    liked: true
+                },
+                {
+                    id: 3,
+                    userId: 3,
+                    username: 'jordan_lee',
+                    displayName: 'Jordan Lee',
+                    trustScore: 78,
+                    verified: false,
+                    content: 'Reminder: Your trust score reflects your community contributions, not your worth as a person. Keep being authentic! ✨',
+                    timestamp: '1d ago',
+                    visibility: 'public',
+                    commentsEnabled: true,
+                    likes: 891,
+                    comments: 67,
+                    shares: 45,
+                    liked: false
+                },
+                {
+                    id: 4,
+                    userId: 4,
+                    username: 'emma_wilson',
+                    displayName: 'Emma Wilson',
+                    trustScore: 95,
+                    verified: true,
+                    content: 'Creating a safe space for women in tech has never been more important. Grateful for platforms that prioritize trust and safety.',
+                    timestamp: '2d ago',
+                    visibility: 'women',
+                    commentsEnabled: true,
+                    sameGenderComments: true,
+                    likes: 1234,
+                    comments: 234,
+                    shares: 89,
+                    liked: false,
+                    image: 'https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800'
+                }
+            ],
+            communities: [
+                {
+                    id: 1,
+                    name: 'Tech Innovators',
+                    description: 'Discussing the latest in technology and innovation',
+                    icon: '💻',
+                    members: 12453,
+                    posts: 3421,
+                    type: 'public'
+                },
+                {
+                    id: 2,
+                    name: 'Women in Leadership',
+                    description: 'Supporting and empowering women leaders worldwide',
+                    icon: '👑',
+                    members: 8976,
+                    posts: 2134,
+                    type: 'private'
+                },
+                {
+                    id: 3,
+                    name: 'Sustainable Living',
+                    description: 'Share tips and ideas for eco-friendly lifestyle',
+                    icon: '🌱',
+                    members: 15678,
+                    posts: 5432,
+                    type: 'public'
+                },
+                {
+                    id: 4,
+                    name: 'Mental Health Support',
+                    description: 'A safe space for mental health discussions',
+                    icon: '🧠',
+                    members: 23456,
+                    posts: 8765,
+                    type: 'private'
+                },
+                {
+                    id: 5,
+                    name: 'Startup Founders',
+                    description: 'Connect with fellow entrepreneurs and founders',
+                    icon: '🚀',
+                    members: 9876,
+                    posts: 3210,
+                    type: 'public'
+                },
+                {
+                    id: 6,
+                    name: 'Creative Writers',
+                    description: 'Share your stories and get feedback',
+                    icon: '✍️',
+                    members: 6543,
+                    posts: 4321,
+                    type: 'public'
+                }
+            ],
+            conversations: [
+                {
+                    id: 1,
+                    userId: 2,
+                    username: 'alex_morgan',
+                    displayName: 'Alex Morgan',
+                    lastMessage: 'Thanks for the recommendation!',
+                    timestamp: '10m ago',
+                    unread: 2
+                },
+                {
+                    id: 2,
+                    userId: 4,
+                    username: 'emma_wilson',
+                    displayName: 'Emma Wilson',
+                    lastMessage: 'See you at the community meetup',
+                    timestamp: '1h ago',
+                    unread: 0
+                },
+                {
+                    id: 3,
+                    userId: 3,
+                    username: 'jordan_lee',
+                    displayName: 'Jordan Lee',
+                    lastMessage: 'That article you shared was amazing',
+                    timestamp: '3h ago',
+                    unread: 0
+                }
+            ],
+            messages: {
+                2: [
+                    { id: 1, text: 'Hey! I saw your post about sustainable tech', sent: false, timestamp: '2:30 PM' },
+                    { id: 2, text: 'Hi! Yes, I\'m really passionate about it', sent: true, timestamp: '2:32 PM' },
+                    { id: 3, text: 'Do you have any resource recommendations?', sent: false, timestamp: '2:33 PM' },
+                    { id: 4, text: 'Absolutely! Let me share a few links with you', sent: true, timestamp: '2:35 PM' },
+                    { id: 5, text: 'Thanks for the recommendation!', sent: false, timestamp: '2:40 PM' }
+                ]
+            },
+            trending: [
+                { topic: '#SustainableTech', posts: '2.4K posts' },
+                { topic: '#WomenInTech', posts: '1.8K posts' },
+                { topic: '#MentalHealthMatters', posts: '3.2K posts' },
+                { topic: '#StartupLife', posts: '1.5K posts' },
+                { topic: '#CommunityFirst', posts: '987 posts' }
+            ]
+        };
+
+        // Components
+        const LandingPage = ({ onNavigate }) => {
+            return (
+                <div className="landing-hero">
+                    <div className="hero-content">
+                        <div className="hero-logo">TrustVerse</div>
+                        <div className="hero-tagline">Where Trust Builds Community</div>
+                        <p className="hero-description">
+                            A revolutionary social platform built on trust, respect, and authentic connections. 
+                            Share your thoughts in safe spaces, join meaningful communities, and build your reputation 
+                            through genuine engagement.
+                        </p>
+                        <div className="cta-buttons">
+                            <button className="btn btn-primary" onClick={() => onNavigate('signup')}>
+                                Get Started
+                            </button>
+                            <button className="btn btn-secondary" onClick={() => onNavigate('login')}>
+                                Sign In
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const AuthPage = ({ type, onNavigate, onLogin }) => {
+            const [formData, setFormData] = useState({
+                email: '',
+                password: '',
+                username: '',
+                displayName: '',
+                gender: ''
+            });
+            const [errors, setErrors] = useState({});
+            const [loading, setLoading] = useState(false);
+            const [termsAccepted, setTermsAccepted] = useState(false);
+
+            const validateEmail = (email) => {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            };
+
+            const validateForm = () => {
+                const newErrors = {};
+
+                if (!formData.email) {
+                    newErrors.email = 'Email is required';
+                } else if (!validateEmail(formData.email)) {
+                    newErrors.email = 'Invalid email format';
+                }
+
+                if (!formData.password) {
+                    newErrors.password = 'Password is required';
+                } else if (formData.password.length < 6) {
+                    newErrors.password = 'Password must be at least 6 characters';
+                }
+
+                if (type === 'signup') {
+                    if (!formData.displayName) {
+                        newErrors.displayName = 'Display name is required';
+                    }
+                    if (!formData.username) {
+                        newErrors.username = 'Username is required';
+                    } else if (formData.username.length < 3) {
+                        newErrors.username = 'Username must be at least 3 characters';
+                    }
+                    if (!formData.gender) {
+                        newErrors.gender = 'Please select your gender';
+                    }
+                    if (!termsAccepted) {
+                        newErrors.terms = 'You must accept the terms';
+                    }
+                }
+
+                setErrors(newErrors);
+                return Object.keys(newErrors).length === 0;
+            };
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                
+                if (!validateForm()) {
+                    return;
+                }
+
+                setLoading(true);
+
+                // Simulate API call
+                setTimeout(() => {
+                    if (type === 'signup') {
+                        const newUser = {
+                            id: generateId(),
+                            username: formData.username,
+                            displayName: formData.displayName,
+                            email: formData.email,
+                            gender: formData.gender,
+                            trustScore: 50, // Starting score
+                            bio: '',
+                            verified: false,
+                            postsCount: 0,
+                            followersCount: 0,
+                            followingCount: 0,
+                            communitiesCount: 0,
+                            joinedDate: new Date()
+                        };
+                        saveToStorage(STORAGE_KEYS.USER, newUser);
+                        onLogin(newUser);
+                    } else {
+                        // Mock login - use existing user or create demo
+                        let user = getFromStorage(STORAGE_KEYS.USER);
+                        if (!user) {
+                            user = MOCK_DATA.currentUser;
+                            saveToStorage(STORAGE_KEYS.USER, user);
+                        }
+                        onLogin(user);
+                    }
+                    setLoading(false);
+                    onNavigate('home');
+                }, 1000);
+            };
+
+            const handleInputChange = (field, value) => {
+                setFormData({...formData, [field]: value});
+                // Clear error for this field
+                if (errors[field]) {
+                    setErrors({...errors, [field]: ''});
+                }
+            };
+
+            return (
+                <div className="auth-container">
+                    <div className="auth-card">
+                        <div className="auth-header">
+                            <h1 className="auth-title">
+                                {type === 'login' ? 'Welcome Back' : 'Join TrustVerse'}
+                            </h1>
+                            <p className="auth-subtitle">
+                                {type === 'login' 
+                                    ? 'Sign in to continue your journey' 
+                                    : 'Start building trust today'}
+                            </p>
+                        </div>
+                        <form onSubmit={handleSubmit}>
+                            {type === 'signup' && (
+                                <>
+                                    <div className="form-group">
+                                        <label className="form-label">Display Name *</label>
+                                        <input 
+                                            type="text" 
+                                            className={`form-input ${errors.displayName ? 'error' : ''}`}
+                                            placeholder="Your name"
+                                            value={formData.displayName}
+                                            onChange={(e) => handleInputChange('displayName', e.target.value)}
+                                        />
+                                        {errors.displayName && <div className="error-message">{errors.displayName}</div>}
+                                    </div>
+                                    <div className="form-group">
+                                        <label className="form-label">Username *</label>
+                                        <input 
+                                            type="text" 
+                                            className={`form-input ${errors.username ? 'error' : ''}`}
+                                            placeholder="@username"
+                                            value={formData.username}
+                                            onChange={(e) => handleInputChange('username', e.target.value.toLowerCase())}
+                                        />
+                                        {errors.username && <div className="error-message">{errors.username}</div>}
+                                    </div>
+                                    <div className="form-group">
+                                        <label className="form-label">Gender *</label>
+                                        <select 
+                                            className={`form-select ${errors.gender ? 'error' : ''}`}
+                                            value={formData.gender}
+                                            onChange={(e) => handleInputChange('gender', e.target.value)}
+                                        >
+                                            <option value="">Select gender</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                        {errors.gender && <div className="error-message">{errors.gender}</div>}
+                                    </div>
+                                </>
+                            )}
+                            <div className="form-group">
+                                <label className="form-label">Email *</label>
+                                <input 
+                                    type="email" 
+                                    className={`form-input ${errors.email ? 'error' : ''}`}
+                                    placeholder="your@email.com"
+                                    value={formData.email}
+                                    onChange={(e) => handleInputChange('email', e.target.value)}
+                                />
+                                {errors.email && <div className="error-message">{errors.email}</div>}
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">Password *</label>
+                                <input 
+                                    type="password" 
+                                    className={`form-input ${errors.password ? 'error' : ''}`}
+                                    placeholder="••••••••"
+                                    value={formData.password}
+                                    onChange={(e) => handleInputChange('password', e.target.value)}
+                                />
+                                {errors.password && <div className="error-message">{errors.password}</div>}
+                            </div>
+                            {type === 'signup' && (
+                                <div className="form-group">
+                                    <div className="checkbox-group">
+                                        <input 
+                                            type="checkbox" 
+                                            id="terms"
+                                            checked={termsAccepted}
+                                            onChange={(e) => {
+                                                setTermsAccepted(e.target.checked);
+                                                if (errors.terms) setErrors({...errors, terms: ''});
+                                            }}
+                                        />
+                                        <label htmlFor="terms">I agree to the Terms of Service and Privacy Policy</label>
+                                    </div>
+                                    {errors.terms && <div className="error-message">{errors.terms}</div>}
+                                </div>
+                            )}
+                            <button 
+                                type="submit" 
+                                className="btn btn-primary" 
+                                style={{width: '100%', marginTop: '1rem'}}
+                                disabled={loading}
+                            >
+                                {loading ? (
+                                    <span>⏳ {type === 'login' ? 'Signing in...' : 'Creating account...'}</span>
+                                ) : (
+                                    type === 'login' ? 'Sign In' : 'Create Account'
+                                )}
+                            </button>
+                        </form>
+                        <div style={{textAlign: 'center', marginTop: '1.5rem', color: 'var(--trust-text-secondary)'}}>
+                            {type === 'login' ? "Don't have an account? " : "Already have an account? "}
+                            <span 
+                                style={{color: 'var(--trust-primary)', cursor: 'pointer', fontWeight: '600'}}
+                                onClick={() => onNavigate(type === 'login' ? 'signup' : 'login')}
+                            >
+                                {type === 'login' ? 'Sign Up' : 'Sign In'}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const PostCard = ({ post }) => {
+            const [liked, setLiked] = useState(post.liked);
+            const [likes, setLikes] = useState(post.likes);
+
+            const handleLike = () => {
+                if (liked) {
+                    setLikes(likes - 1);
+                } else {
+                    setLikes(likes + 1);
+                }
+                setLiked(!liked);
+            };
+
+            return (
+                <div className="post-card">
+                    <div className="post-watermark">TRUSTVERSE</div>
+                    <div className="post-header">
+                        <div className="post-avatar">
+                            {post.displayName.charAt(0)}
+                        </div>
+                        <div className="post-user-info">
+                            <div className="post-username">
+                                {post.displayName}
+                                {post.verified && <span className="verified-badge">✓ Verified</span>}
+                                <span className="trust-score">⭐ {post.trustScore}</span>
+                            </div>
+                            <div className="post-meta">@{post.username} · {post.timestamp}</div>
+                        </div>
+                    </div>
+                    <div className="post-content">
+                        <span className={`visibility-badge visibility-${post.visibility}`}>
+                            {post.visibility === 'public' && '🌍 Public'}
+                            {post.visibility === 'men' && '👨 Men Only'}
+                            {post.visibility === 'women' && '👩 Women Only'}
+                        </span>
+                        <p>{post.content}</p>
+                        {post.image && <img src={post.image} alt="Post" className="post-image" />}
+                    </div>
+                    <div className="post-actions">
+                        <div className={`post-action ${liked ? 'liked' : ''}`} onClick={handleLike}>
+                            <span>{liked ? '❤️' : '🤍'}</span>
+                            <span>{likes}</span>
+                        </div>
+                        <div className="post-action">
+                            <span>💬</span>
+                            <span>{post.comments}</span>
+                        </div>
+                        <div className="post-action">
+                            <span>🔄</span>
+                            <span>{post.shares}</span>
+                        </div>
+                        <div className="post-action">
+                            <span>📤</span>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const HomePage = ({ currentUser, onNavigate }) => {
+            const [activeTab, setActiveTab] = useState('forYou');
+            const [posts, setPosts] = useState([]);
+            const [refreshKey, setRefreshKey] = useState(0);
+
+            useEffect(() => {
+                // Load posts from storage and combine with mock data
+                const userPosts = getFromStorage(STORAGE_KEYS.POSTS, []);
+                const allPosts = [...userPosts, ...MOCK_DATA.posts];
+                
+                // Sort by creation date (newest first)
+                allPosts.sort((a, b) => {
+                    const dateA = a.createdAt ? new Date(a.createdAt) : new Date();
+                    const dateB = b.createdAt ? new Date(b.createdAt) : new Date();
+                    return dateB - dateA;
+                });
+
+                setPosts(allPosts);
+            }, [refreshKey]);
+
+            const filteredPosts = posts.filter(post => {
+                if (activeTab === 'forYou') {
+                    return post.visibility === 'public';
+                } else if (activeTab === 'men') {
+                    return post.visibility === 'public' || post.visibility === 'men';
+                } else if (activeTab === 'women') {
+                    return post.visibility === 'public' || post.visibility === 'women';
+                }
+                return true;
+            });
+
+            const handlePostUpdate = () => {
+                setRefreshKey(prev => prev + 1);
+            };
+
+            return (
+                <div className="main-container">
+                    <div className="sidebar">
+                        <div className="sidebar-nav">
+                            <div className="sidebar-link active" onClick={() => onNavigate && onNavigate('home')}>
+                                <span className="sidebar-icon">🏠</span>
+                                <span>Home</span>
+                            </div>
+                            <div className="sidebar-link" onClick={() => onNavigate && onNavigate('create')}>
+                                <span className="sidebar-icon">✏️</span>
+                                <span>Create</span>
+                            </div>
+                            <div className="sidebar-link" onClick={() => onNavigate && onNavigate('communities')}>
+                                <span className="sidebar-icon">👥</span>
+                                <span>Communities</span>
+                            </div>
+                            <div className="sidebar-link" onClick={() => onNavigate && onNavigate('messages')}>
+                                <span className="sidebar-icon">💬</span>
+                                <span>Messages</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                    
+                    {!currentUser?.verified && (
+                        <div style={{
+                            background:'#fff3cd',
+                            padding:'10px',
+                            marginBottom:'15px',
+                            borderRadius:'8px',
+                            color:'#856404',
+                            fontWeight:'500'
+                        }}>
+                            ⚠ Verify your profile to access gender-specific spaces.
+                        </div>
+                    )}
+                        <div className="feed-tabs">
+                        <button
+                        className={`feed-tab ${activeTab === 'forYou' ? 'active' : ''}`}
+                        onClick={() => setActiveTab('forYou')}
+                        >
+                        For You
+                        </button>
+
+                        {currentUser?.verified && currentUser.gender === 'male' && (
+                        <button
+                        className={`feed-tab ${activeTab === 'men' ? 'active' : ''}`}
+                        onClick={() => setActiveTab('men')}
+                        >
+                        👨 Men's Space
+                        </button>
+                        )}
+
+                        {currentUser?.verified && currentUser.gender === 'female' && (
+                        <button
+                        className={`feed-tab ${activeTab === 'women' ? 'active' : ''}`}
+                        onClick={() => setActiveTab('women')}
+                        >
+                        👩 Women's Space
+                        </button>
+                        )}
+
+                    </div>
+
+
+                        {(activeTab === 'men' || activeTab === 'women') && (
+                            <div className="warning-banner">
+                                <span className="warning-icon">⚠️</span>
+                                <div>
+                                    <strong>Protected Space Notice</strong>
+                                    <p style={{fontSize: '0.875rem', marginTop: '0.25rem'}}>
+                                        This is a gender-restricted feed. Please respect the privacy and safety of this space.
+                                        Screenshots are watermarked.
+                                    </p>
+                                </div>
+                            </div>
+                        )}
+
+                        {filteredPosts.length === 0 ? (
+                            <div style={{
+                                background: 'var(--trust-surface)',
+                                borderRadius: '16px',
+                                padding: '3rem',
+                                textAlign: 'center',
+                                boxShadow: 'var(--shadow-md)'
+                            }}>
+                                <div style={{fontSize: '3rem', marginBottom: '1rem'}}>📝</div>
+                                <h3 style={{marginBottom: '0.5rem'}}>No posts yet</h3>
+                                <p style={{color: 'var(--trust-text-secondary)'}}>
+                                    Be the first to share something in this space!
+                                </p>
+                            </div>
+                        ) : (
+                            filteredPosts.map(post => (
+                                <PostCard key={post.id} post={post} onUpdate={handlePostUpdate} />
+                            ))
+                        )}
+                    </div>
+
+                    <div className="right-panel">
+                        <div className="trending-card">
+                            <h3 className="trending-title">Trending Topics</h3>
+                            {MOCK_DATA.trending.map((item, index) => (
+                                <div key={index} className="trending-item">
+                                    <div className="trending-topic">{item.topic}</div>
+                                    <div className="trending-count">{item.posts}</div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const CreatePostPage = ({ currentUser, onPostCreated, onNavigate }) => {
+            const [postContent, setPostContent] = useState('');
+            const [visibility, setVisibility] = useState('public');
+            const [commentsEnabled, setCommentsEnabled] = useState(true);
+            const [sameGenderOnly, setSameGenderOnly] = useState(false);
+            const [imageFile, setImageFile] = useState(null);
+            const [imagePreview, setImagePreview] = useState(null);
+            const [posting, setPosting] = useState(false);
+            const [success, setSuccess] = useState(false);
+            const fileInputRef = useRef(null);
+
+            const charLimit = 500;
+            const remainingChars = charLimit - postContent.length;
+
+            const handleImageSelect = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    setImageFile(file);
+                    const reader = new FileReader();
+                    reader.onloadend = () => {
+                        setImagePreview(reader.result);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+
+            const removeImage = () => {
+                setImageFile(null);
+                setImagePreview(null);
+                if (fileInputRef.current) {
+                    fileInputRef.current.value = '';
+                }
+            };
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                
+                if (!postContent.trim()) {
+                    alert('Please write something before posting!');
+                    return;
+                }
+
+                if (postContent.length > charLimit) {
+                    alert(`Post is too long! Maximum ${charLimit} characters allowed.`);
+                    return;
+                }
+
+                setPosting(true);
+
+                setTimeout(() => {
+                    const newPost = {
+                        id: generateId(),
+                        userId: currentUser.id,
+                        username: currentUser.username,
+                        displayName: currentUser.displayName,
+                        trustScore: currentUser.trustScore,
+                        verified: currentUser.verified,
+                        content: postContent,
+                        timestamp: 'Just now',
+                        createdAt: new Date(),
+                        visibility: visibility,
+                        commentsEnabled: commentsEnabled,
+                        sameGenderComments: sameGenderOnly,
+                        likes: 0,
+                        comments: 0,
+                        shares: 0,
+                        liked: false,
+                        image: imagePreview || undefined
+                    };
+
+                    // Save to storage
+                    const existingPosts = getFromStorage(STORAGE_KEYS.POSTS, []);
+                    saveToStorage(STORAGE_KEYS.POSTS, [newPost, ...existingPosts]);
+
+                    // Update user post count
+                    currentUser.postsCount += 1;
+                    currentUser.trustScore = Math.min(100, currentUser.trustScore + 1);
+                    saveToStorage(STORAGE_KEYS.USER, currentUser);
+
+                    setPosting(false);
+                    setSuccess(true);
+
+                    if (onPostCreated) {
+                        onPostCreated(newPost);
+                    }
+
+                    setTimeout(() => {
+                        setPostContent('');
+                        setVisibility('public');
+                        setCommentsEnabled(true);
+                        setSameGenderOnly(false);
+                        removeImage();
+                        setSuccess(false);
+                    }, 2000);
+                }, 1000);
+            };
+
+            return (
+                <div className="main-container">
+                    <div className="sidebar">
+                        <div className="sidebar-nav">
+                            <div className="sidebar-link" onClick={() => onNavigate && onNavigate('home')}>
+                                <span className="sidebar-icon">🏠</span>
+                                <span>Home</span>
+                            </div>
+                            <div className="sidebar-link active">
+                                <span className="sidebar-icon">✏️</span>
+                                <span>Create Post</span>
+                            </div>
+                            <div className="sidebar-link" onClick={() => onNavigate && onNavigate('communities')}>
+                                <span className="sidebar-icon">👥</span>
+                                <span>Communities</span>
+                            </div>
+                            <div className="sidebar-link" onClick={() => onNavigate && onNavigate('messages')}>
+                                <span className="sidebar-icon">💬</span>
+                                <span>Messages</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        {success && (
+                            <div style={{
+                                background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+                                color: 'white',
+                                padding: '1rem',
+                                borderRadius: '12px',
+                                marginBottom: '1.5rem',
+                                textAlign: 'center',
+                                fontWeight: '600'
+                            }}>
+                                ✓ Post created successfully! Trust score +1
+                            </div>
+                        )}
+
+                        <div className="create-post-card">
+                            <h2 className="create-post-title">Create New Post</h2>
+                            <form onSubmit={handleSubmit}>
+                                <div className="form-group">
+                                    <textarea
+                                        className="post-textarea"
+                                        placeholder="What's on your mind?"
+                                        value={postContent}
+                                        onChange={(e) => setPostContent(e.target.value)}
+                                        maxLength={charLimit}
+                                    />
+                                    <div style={{
+                                        textAlign: 'right',
+                                        fontSize: '0.875rem',
+                                        color: remainingChars < 50 ? 'var(--trust-warning)' : 'var(--trust-text-secondary)',
+                                        marginTop: '0.5rem'
+                                    }}>
+                                        {remainingChars} characters remaining
+                                    </div>
+                                </div>
+
+                                {imagePreview && (
+                                    <div style={{position: 'relative', marginBottom: '1rem'}}>
+                                        <img 
+                                            src={imagePreview} 
+                                            alt="Preview" 
+                                            style={{
+                                                width: '100%',
+                                                maxHeight: '300px',
+                                                objectFit: 'cover',
+                                                borderRadius: '12px'
+                                            }}
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={removeImage}
+                                            style={{
+                                                position: 'absolute',
+                                                top: '10px',
+                                                right: '10px',
+                                                background: 'rgba(0, 0, 0, 0.7)',
+                                                color: 'white',
+                                                border: 'none',
+                                                borderRadius: '50%',
+                                                width: '32px',
+                                                height: '32px',
+                                                cursor: 'pointer',
+                                                fontSize: '1.2rem'
+                                            }}
+                                        >
+                                            ×
+                                        </button>
+                                    </div>
+                                )}
+
+                                <div className="post-options">
+                                    <div className="option-group">
+                                        <label className="form-label">Visibility</label>
+                                        <select 
+                                            className="form-select"
+                                            value={visibility}
+                                            onChange={(e) => setVisibility(e.target.value)}
+                                        >
+                                            <option value="public">🌍 Public</option>
+                                            <option value="men">👨 Men Only</option>
+                                            <option value="women">👩 Women Only</option>
+                                        </select>
+                                    </div>
+
+                                    <div className="option-group">
+                                        <label className="form-label">Comment Settings</label>
+                                        <div className="checkbox-group">
+                                            <input 
+                                                type="checkbox" 
+                                                id="comments"
+                                                checked={commentsEnabled}
+                                                onChange={(e) => setCommentsEnabled(e.target.checked)}
+                                            />
+                                            <label htmlFor="comments">Enable comments</label>
+                                        </div>
+                                        {commentsEnabled && (
+                                            <div className="checkbox-group" style={{marginTop: '0.5rem'}}>
+                                                <input 
+                                                    type="checkbox" 
+                                                    id="sameGender"
+                                                    checked={sameGenderOnly}
+                                                    onChange={(e) => setSameGenderOnly(e.target.checked)}
+                                                />
+                                                <label htmlFor="sameGender">Same gender only</label>
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+
+                                <div className="form-group" style={{marginTop: '1.5rem'}}>
+                                    <label className="form-label">Attach Image (Optional)</label>
+                                    <input 
+                                        ref={fileInputRef}
+                                        type="file" 
+                                        className="form-input" 
+                                        accept="image/*"
+                                        onChange={handleImageSelect}
+                                    />
+                                </div>
+
+                                <button 
+                                    type="submit" 
+                                    className="btn btn-primary" 
+                                    style={{width: '100%', marginTop: '1rem'}}
+                                    disabled={posting || !postContent.trim()}
+                                >
+                                    {posting ? '⏳ Publishing...' : '📤 Publish Post'}
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div className="right-panel"></div>
+                </div>
+            );
+        };
+
+        const CommunitiesPage = ({ currentUser }) => {
+            const [communities, setCommunities] = useState(MOCK_DATA.communities);
+            const [joinedCommunities, setJoinedCommunities] = useState(
+                getFromStorage(STORAGE_KEYS.COMMUNITIES_JOINED, [])
+            );
+            const [showCreateModal, setShowCreateModal] = useState(false);
+            const [genderFilter, setGenderFilter] = useState('all');
+
+            const handleJoinToggle = (communityId) => {
+                const isJoined = joinedCommunities.includes(communityId);
+                
+                let updated;
+                if (isJoined) {
+                    updated = joinedCommunities.filter(id => id !== communityId);
+                } else {
+                    updated = [...joinedCommunities, communityId];
+                    
+                    // Update community member count
+                    setCommunities(communities.map(c => 
+                        c.id === communityId 
+                            ? { ...c, members: c.members + 1 }
+                            : c
+                    ));
+
+                    // Update user trust score
+                    currentUser.trustScore = Math.min(100, currentUser.trustScore + 2);
+                    currentUser.communitiesCount += 1;
+                    saveToStorage(STORAGE_KEYS.USER, currentUser);
+                }
+
+                setJoinedCommunities(updated);
+                saveToStorage(STORAGE_KEYS.COMMUNITIES_JOINED, updated);
+            };
+
+            const isJoined = (communityId) => joinedCommunities.includes(communityId);
+            return (
+                <div style={{padding: '2rem'}}>
+                    <div style={{maxWidth: '1400px', margin: '0 auto'}}>
+                        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem'}}>
+                            <h1 style={{fontFamily: 'Syne, sans-serif', fontSize: '2rem'}}>Communities</h1>
+                            <button className="btn btn-primary">+ Create Community</button>
+                        </div>
+
+                        <div style={{marginBottom:'15px'}}>
+                        <select
+                        value={genderFilter}
+                        onChange={e=>setGenderFilter(e.target.value)}
+                        style={{padding:'8px'}}
+                        >
+                        <option value="all">All Communities</option>
+                        <option value="male">Male Communities</option>
+                        <option value="female">Female Communities</option>
+                        </select>
+                        </div>
+
+                        <div className="communities-grid">
+
+                        {communities
+                        .filter(c=>{
+                        if(genderFilter==="all") return true;
+                        if(genderFilter==="male") return !c.name.toLowerCase().includes("women");
+                        if(genderFilter==="female") return c.name.toLowerCase().includes("women");
+                        })
+                        .map(community => (
+
+                                <div key={community.id} className="community-card">
+                                    <div className="community-banner"></div>
+                                    <div className="community-content">
+                                        <div className="community-icon">{community.icon}</div>
+                                        <h3 className="community-name">{community.name}</h3>
+                                        <p className="community-description">{community.description}</p>
+                                        <div className="community-stats">
+                                            <div className="community-stat">
+                                                <span>👥</span>
+                                                <span>{community.members.toLocaleString()} members</span>
+                                            </div>
+                                            <div className="community-stat">
+                                                <span>📝</span>
+                                                <span>{community.posts.toLocaleString()} posts</span>
+                                            </div>
+                                        </div>
+                                        <button 
+                                            className={`btn ${isJoined(community.id) ? 'btn-secondary' : 'btn-primary'}`}
+                                            style={{width: '100%', marginTop: '1rem'}}
+                                            onClick={() => handleJoinToggle(community.id)}
+                                        >
+                                            {isJoined(community.id) ? '✓ Joined' : '+ Join Community'}
+                                        </button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const MessagesPage = () => {
+            const [activeConversation, setActiveConversation] = useState(MOCK_DATA.conversations[0]);
+            const [message, setMessage] = useState('');
+            const [conversations, setConversations] = useState(MOCK_DATA.conversations);
+            const [messages, setMessages] = useState(MOCK_DATA.messages);
+            const messagesEndRef = useRef(null);
+
+            const scrollToBottom = () => {
+                messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+            };
+
+            useEffect(() => {
+                scrollToBottom();
+            }, [messages, activeConversation]);
+
+            const handleSend = () => {
+                if (message.trim()) {
+                    const now = new Date();
+                    const timestamp = now.toLocaleTimeString('en-US', { 
+                        hour: 'numeric', 
+                        minute: '2-digit',
+                        hour12: true 
+                    });
+
+                    const newMessage = {
+                        id: generateId(),
+                        text: message.trim(),
+                        sent: true,
+                        timestamp: timestamp
+                    };
+
+                    // Update messages for this conversation
+                    const updatedMessages = {
+                        ...messages,
+                        [activeConversation.userId]: [
+                            ...(messages[activeConversation.userId] || []),
+                            newMessage
+                        ]
+                    };
+
+                    setMessages(updatedMessages);
+                    
+                    // Update conversation preview
+                    const updatedConversations = conversations.map(conv => {
+                        if (conv.id === activeConversation.id) {
+                            return {
+                                ...conv,
+                                lastMessage: message.trim(),
+                                timestamp: 'Just now'
+                            };
+                        }
+                        return conv;
+                    });
+
+                    setConversations(updatedConversations);
+                    setActiveConversation({
+                        ...activeConversation,
+                        lastMessage: message.trim(),
+                        timestamp: 'Just now'
+                    });
+
+                    setMessage('');
+
+                    // Simulate response after 2 seconds
+                    setTimeout(() => {
+                        const responses = [
+                            "That's interesting! Tell me more.",
+                            "I completely agree with you.",
+                            "Thanks for sharing that!",
+                            "That's a great point.",
+                            "I appreciate your perspective on this."
+                        ];
+                        const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+
+                        const responseMessage = {
+                            id: generateId(),
+                            text: randomResponse,
+                            sent: false,
+                            timestamp: new Date().toLocaleTimeString('en-US', { 
+                                hour: 'numeric', 
+                                minute: '2-digit',
+                                hour12: true 
+                            })
+                        };
+
+                        setMessages(prev => ({
+                            ...prev,
+                            [activeConversation.userId]: [
+                                ...(prev[activeConversation.userId] || []),
+                                responseMessage
+                            ]
+                        }));
+                    }, 2000);
+                }
+            };
+
+            return (
+                <div style={{padding: '2rem'}}>
+                    <div style={{maxWidth: '1400px', margin: '0 auto'}}>
+                        <div className="messages-container">
+                            <div className="message-list">
+                                <div className="message-list-header">
+                                    <h2 className="message-list-title">Messages</h2>
+                                </div>
+                                {conversations.map(conv => (
+                                    <div 
+                                        key={conv.id}
+                                        className={`conversation-item ${activeConversation.id === conv.id ? 'active' : ''}`}
+                                        onClick={() => setActiveConversation(conv)}
+                                    >
+                                        <div className="conversation-avatar">
+                                            {conv.displayName.charAt(0)}
+                                        </div>
+                                        <div className="conversation-info">
+                                            <div className="conversation-name">{conv.displayName}</div>
+                                            <div className="conversation-preview">{conv.lastMessage}</div>
+                                        </div>
+                                        <div className="conversation-time">{conv.timestamp}</div>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <div className="chat-area">
+                                <div className="chat-header">
+                                    <div className="conversation-avatar">
+                                        {activeConversation.displayName.charAt(0)}
+                                    </div>
+                                    <div className="chat-user-info">
+                                        <div className="chat-username">{activeConversation.displayName}</div>
+                                        <div className="chat-status">@{activeConversation.username}</div>
+                                    </div>
+                                </div>
+
+                                <div className="chat-messages">
+                                    {messages[activeConversation.userId]?.map(msg => (
+                                        <div key={msg.id} className={`message-bubble ${msg.sent ? 'message-sent' : 'message-received'}`}>
+                                            <div>{msg.text}</div>
+                                            <div className="message-time">{msg.timestamp}</div>
+                                        </div>
+                                    ))}
+                                    <div ref={messagesEndRef} />
+                                </div>
+
+                                <div className="chat-input-area">
+                                    <input 
+                                        type="text" 
+                                        className="chat-input" 
+                                        placeholder="Type a message..."
+                                        value={message}
+                                        onChange={(e) => setMessage(e.target.value)}
+                                        onKeyPress={(e) => e.key === 'Enter' && handleSend()}
+                                    />
+                                    <button className="send-button" onClick={handleSend}>
+                                        ➤
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const ProfilePage = ({ user }) => {
+            return (
+                <div style={{padding: '2rem'}}>
+                    <div style={{maxWidth: '1000px', margin: '0 auto'}}>
+                        <div className="profile-header">
+                            <div className="profile-info">
+                                <div className="profile-avatar">
+                                    {user.displayName.charAt(0)}
+                                </div>
+                                <div className="profile-details">
+                                    <h1 className="profile-name">{user.displayName}</h1>
+                                    <p className="profile-bio">@{user.username}</p>
+                                    <p className="profile-bio">{user.bio}</p>
+                                    <div className="profile-badges">
+                                        {user.verified && (
+                                            <>
+                                            <span className="badge badge-verified">
+                                                    ✓ Gender Verified
+                                            </span>
+                                            <span className="badge badge-score">
+                                                🚻 {user.gender.charAt(0).toUpperCase() + user.gender.slice(1)}
+                                            </span>
+                                        </>
+                                    )}
+
+                                        <span className="badge badge-score">
+                                            ⭐ Trust Score: {user.trustScore}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="profile-stats">
+                            <div className="stat">
+                                <div className="stat-value">{user.postsCount}</div>
+                                <div className="stat-label">Posts</div>
+                            </div>
+                            <div className="stat">
+                                <div className="stat-value">{user.followersCount.toLocaleString()}</div>
+                                <div className="stat-label">Followers</div>
+                            </div>
+                            <div className="stat">
+                                <div className="stat-value">{user.followingCount}</div>
+                                <div className="stat-label">Following</div>
+                            </div>
+                            <div className="stat">
+                                <div className="stat-value">{user.communitiesCount}</div>
+                                <div className="stat-label">Communities</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h2 style={{fontFamily: 'Syne, sans-serif', marginBottom: '1.5rem'}}>Recent Posts</h2>
+                            {MOCK_DATA.posts.filter(p => p.userId === user.id).map(post => (
+                                <PostCard key={post.id} post={post} />
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+        const SettingsPage = ({ currentUser }) => {
+    const [username, setUsername] = React.useState(currentUser.username);
+    const [email, setEmail] = React.useState(currentUser.email);
+    const [emailUpdates, setEmailUpdates] = React.useState(currentUser.emailUpdates || false);
+
+    const saveSettings = () => {
+        currentUser.username = username;
+        currentUser.email = email;
+        currentUser.emailUpdates = emailUpdates;
+        localStorage.setItem("trustverse_user", JSON.stringify(currentUser));
+        alert("Settings saved successfully");
+    };
+
+    return (
+        <div style={{padding:'2rem',maxWidth:'600px',margin:'auto'}}>
+            <h2>Account Settings</h2>
+
+            <label>Username</label>
+            <input value={username} onChange={e=>setUsername(e.target.value)} className="form-input"/>
+
+            <label>Email</label>
+            <input value={email} onChange={e=>setEmail(e.target.value)} className="form-input"/>
+
+            <label style={{display:'flex',gap:'10px',marginTop:'10px'}}>
+                <input type="checkbox" checked={emailUpdates} onChange={e=>setEmailUpdates(e.target.checked)}/>
+                Receive Email Updates
+            </label>
+
+            <button className="btn btn-primary" style={{marginTop:'20px'}} onClick={saveSettings}>
+                Save Settings
+            </button>
+        </div>
+    );
+};
+        const VerificationPage = ({ currentUser, onVerified }) => {
+            const [step, setStep] = useState(1);
+            const [selectedGender, setSelectedGender] = useState('');
+            const [uploadedFile, setUploadedFile] = useState(null);
+            const [filePreview, setFilePreview] = useState(null);
+            const [verifying, setVerifying] = useState(false);
+            const fileInputRef = useRef(null);
+
+            const handleFileUpload = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    // Check file type
+                    const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'application/pdf'];
+                    if (!validTypes.includes(file.type)) {
+                        alert('Please upload a valid document (JPG, PNG, WEBP, or PDF)');
+                        return;
+                    }
+
+                    // Check file size (max 5MB)
+                    if (file.size > 5 * 1024 * 1024) {
+                        alert('File size must be less than 5MB');
+                        return;
+                    }
+
+                    setUploadedFile(file);
+
+                    // Create preview for images
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onloadend = () => {
+                            setFilePreview(reader.result);
+                        };
+                        reader.readAsDataURL(file);
+                    } else {
+                        setFilePreview(null);
+                    }
+                }
+            };
+
+            const handleVerify = () => {
+                setVerifying(true);
+
+                // Simulate verification process
+                setTimeout(() => {
+                    // Update user verification status
+                    currentUser.verified = true;
+                    currentUser.gender = selectedGender;
+                    currentUser.trustScore = Math.min(100, currentUser.trustScore + 10);
+                    saveToStorage(STORAGE_KEYS.USER, currentUser);
+
+                    setVerifying(false);
+                    setStep(3);
+
+                    if (onVerified) {
+                        onVerified(currentUser);
+                    }
+                }, 2000);
+            };
+
+            
+                if (currentUser.verified) {
+                return (
+                    <div className="verification-container">
+                    <div className="verification-card">
+                    <h2>✅ Profile Already Verified</h2>
+                    <p>Your account has already completed verification.</p>
+                </div>
+            </div>
+        );
+    }
+
+return (
+    <div className="verification-container">
+
+                    {step === 1 && (
+                        <div className="verification-card">
+                            <div className="verification-icon">🔐</div>
+                            <h2 className="verification-title">Prototype Verification</h2>
+                            <p className="verification-description">
+                                Verify your identity to access gender-specific spaces and increase your trust score.
+                                This is a prototype demonstration of the verification process.
+                            </p>
+                            
+                            <div style={{
+                                background: 'var(--trust-bg)',
+                                padding: '1rem',
+                                borderRadius: '12px',
+                                marginBottom: '2rem',
+                                fontSize: '0.875rem'
+                            }}>
+                                <strong>Why verify?</strong>
+                                <ul style={{marginTop: '0.5rem', paddingLeft: '1.5rem'}}>
+                                    <li>+10 Trust Score boost</li>
+                                    <li>Access to gender-specific feeds</li>
+                                    <li>Verified badge on your profile</li>
+                                    <li>Enhanced community trust</li>
+                                </ul>
+                            </div>
+
+                            <label className="form-label" style={{marginBottom: '1rem'}}>Select Your Gender</label>
+                            <div className="gender-options">
+                                <div 
+                                    className={`gender-option ${selectedGender === 'male' ? 'selected' : ''}`}
+                                    onClick={() => setSelectedGender('male')}
+                                >
+                                    <div className="gender-icon">👨</div>
+                                    <div style={{fontWeight: '600', fontSize: '1.125rem'}}>Male</div>
+                                    <div style={{fontSize: '0.875rem', color: 'var(--trust-text-secondary)', marginTop: '0.25rem'}}>
+                                        Access Men's Space
+                                    </div>
+                                </div>
+                                <div 
+                                    className={`gender-option ${selectedGender === 'female' ? 'selected' : ''}`}
+                                    onClick={() => setSelectedGender('female')}
+                                >
+                                    <div className="gender-icon">👩</div>
+                                    <div style={{fontWeight: '600', fontSize: '1.125rem'}}>Female</div>
+                                    <div style={{fontSize: '0.875rem', color: 'var(--trust-text-secondary)', marginTop: '0.25rem'}}>
+                                        Access Women's Space
+                                    </div>
+                                </div>
+                            </div>
+                            <button 
+                                className="btn btn-primary" 
+                                style={{width: '100%'}}
+                                onClick={() => setStep(2)}
+                                disabled={!selectedGender}
+                            >
+                                Continue to Document Upload →
+                            </button>
+                        </div>
+                    )}
+
+                    {step === 2 && (
+                        <div className="verification-card">
+                            <div className="verification-icon">📄</div>
+                            <h2 className="verification-title">Upload Verification Document</h2>
+                            <p className="verification-description">
+                                Upload a government-issued ID for verification. Your privacy is our priority - 
+                                all documents are encrypted and processed securely.
+                            </p>
+
+                            <div style={{
+                                background: 'var(--trust-bg)',
+                                padding: '1rem',
+                                borderRadius: '12px',
+                                marginBottom: '1.5rem',
+                                fontSize: '0.875rem'
+                            }}>
+                                <strong>📋 Accepted Documents:</strong>
+                                <ul style={{marginTop: '0.5rem', paddingLeft: '1.5rem'}}>
+                                    <li>Government-issued ID Card</li>
+                                    <li>Passport</li>
+                                    <li>Driver's License</li>
+                                </ul>
+                                <div style={{marginTop: '0.75rem', color: 'var(--trust-text-secondary)'}}>
+                                    <strong>Format:</strong> JPG, PNG, WEBP, or PDF (Max 5MB)
+                                </div>
+                            </div>
+
+                            {!uploadedFile ? (
+                                <div 
+                                    className="upload-area"
+                                    onClick={() => fileInputRef.current?.click()}
+                                >
+                                    <div className="upload-icon">📤</div>
+                                    <p style={{fontWeight: '600', marginBottom: '0.5rem', fontSize: '1.125rem'}}>
+                                        Click to upload document
+                                    </p>
+                                    <p style={{fontSize: '0.875rem', color: 'var(--trust-text-secondary)'}}>
+                                        or drag and drop
+                                    </p>
+                                    <input
+                                        ref={fileInputRef}
+                                        type="file"
+                                        accept="image/jpeg,image/jpg,image/png,image/webp,application/pdf"
+                                        onChange={handleFileUpload}
+                                        style={{display: 'none'}}
+                                    />
+                                </div>
+                            ) : (
+                                <div style={{
+                                    border: '2px solid var(--trust-accent)',
+                                    borderRadius: '12px',
+                                    padding: '1.5rem',
+                                    marginBottom: '1.5rem',
+                                    background: 'var(--trust-bg)'
+                                }}>
+                                    {filePreview ? (
+                                        <div style={{marginBottom: '1rem'}}>
+                                            <img 
+                                                src={filePreview} 
+                                                alt="Document preview" 
+                                                style={{
+                                                    width: '100%',
+                                                    maxHeight: '200px',
+                                                    objectFit: 'contain',
+                                                    borderRadius: '8px'
+                                                }}
+                                            />
+                                        </div>
+                                    ) : (
+                                        <div style={{
+                                            textAlign: 'center',
+                                            padding: '2rem',
+                                            fontSize: '3rem'
+                                        }}>
+                                            📄
+                                        </div>
+                                    )}
+                                    <div style={{
+                                        display: 'flex',
+                                        justifyContent: 'space-between',
+                                        alignItems: 'center'
+                                    }}>
+                                        <div>
+                                            <div style={{fontWeight: '600', marginBottom: '0.25rem'}}>
+                                                ✓ {uploadedFile.name}
+                                            </div>
+                                            <div style={{fontSize: '0.875rem', color: 'var(--trust-text-secondary)'}}>
+                                                {(uploadedFile.size / 1024).toFixed(2)} KB
+                                            </div>
+                                        </div>
+                                        <button
+                                            onClick={() => {
+                                                setUploadedFile(null);
+                                                setFilePreview(null);
+                                                if (fileInputRef.current) fileInputRef.current.value = '';
+                                            }}
+                                            style={{
+                                                background: 'none',
+                                                border: 'none',
+                                                color: 'var(--trust-warning)',
+                                                cursor: 'pointer',
+                                                fontSize: '1.5rem'
+                                            }}
+                                        >
+                                            🗑️
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            <div style={{display: 'flex', gap: '1rem'}}>
+                                <button 
+                                    className="btn btn-secondary" 
+                                    style={{flex: 1}}
+                                    onClick={() => setStep(1)}
+                                >
+                                    ← Back
+                                </button>
+                                <button 
+                                    className="btn btn-primary" 
+                                    style={{flex: 2}}
+                                    onClick={handleVerify}
+                                    disabled={!uploadedFile || verifying}
+                                >
+                                    {verifying ? '⏳ Verifying...' : 'Submit for Verification'}
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
+                    {step === 3 && (
+                        <div className="verification-card">
+                            <div className="success-checkmark">✓</div>
+                            <h2 className="verification-title">Verification Complete!</h2>
+                            <p className="verification-description">
+                                Congratulations! Your account has been verified. You now have access to all 
+                                gender-restricted spaces and your trust score has increased.
+                            </p>
+
+                            <div style={{
+                                background: 'linear-gradient(135deg, rgba(10, 77, 60, 0.1) 0%, rgba(45, 122, 103, 0.1) 100%)',
+                                border: '2px solid var(--trust-accent)',
+                                padding: '1.5rem',
+                                borderRadius: '12px',
+                                marginBottom: '1.5rem'
+                            }}>
+                                <div style={{textAlign: 'center', marginBottom: '1rem'}}>
+                                    <div style={{fontSize: '3rem', marginBottom: '0.5rem'}}>⭐</div>
+                                    <div style={{fontSize: '1.5rem', fontWeight: '700', color: 'var(--trust-primary)'}}>
+                                        Trust Score: {currentUser.trustScore}
+                                    </div>
+                                    <div style={{fontSize: '0.875rem', color: 'var(--trust-text-secondary)'}}>
+                                        +10 points for verification
+                                    </div>
+                                </div>
+                                
+                                <div style={{
+                                    display: 'grid',
+                                    gridTemplateColumns: '1fr 1fr',
+                                    gap: '1rem',
+                                    marginTop: '1rem'
+                                }}>
+                                    <div style={{textAlign: 'center'}}>
+                                        <div style={{fontSize: '1.5rem'}}>✓</div>
+                                        <div style={{fontSize: '0.875rem', fontWeight: '600'}}>Verified Badge</div>
+                                    </div>
+                                    <div style={{textAlign: 'center'}}>
+                                        <div style={{fontSize: '1.5rem'}}>
+                                            {selectedGender === 'male' ? '👨' : '👩'}
+                                        </div>
+                                        <div style={{fontSize: '0.875rem', fontWeight: '600'}}>
+                                            {selectedGender === 'male' ? "Men's" : "Women's"} Space Access
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style={{
+                                background: 'var(--trust-bg)',
+                                padding: '1rem',
+                                borderRadius: '12px',
+                                marginBottom: '1.5rem'
+                            }}>
+                                <p style={{fontSize: '0.875rem', color: 'var(--trust-text-secondary)', margin: 0}}>
+                                    <strong>Note:</strong> This is a prototype demonstration. In production, 
+                                    verification would involve secure identity verification with privacy-preserving 
+                                    technology and compliance with data protection regulations.
+                                </p>
+                            </div>
+
+                            <button 
+                                className="btn btn-primary" 
+                                style={{width: '100%'}}
+                                onClick={() => window.location.reload()}
+                            >
+                                🎉 Explore Your New Access
+                            </button>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        // Main App
+        const App = () => {
+            const [currentPage, setCurrentPage] = useState('landing');
+            const [isLoggedIn, setIsLoggedIn] = useState(false);
+            const [currentUser, setCurrentUser] = useState(null);
+
+            useEffect(() => {
+                // Check if user is already logged in
+                const savedUser = getFromStorage(STORAGE_KEYS.USER);
+                if (savedUser) {
+                    setCurrentUser(savedUser);
+                    setIsLoggedIn(true);
+                    setCurrentPage('home');
+                }
+            }, []);
+
+            const navigate = (page) => {
+                setCurrentPage(page);
+            };
+
+            const handleLogin = (user) => {
+                setCurrentUser(user);
+                setIsLoggedIn(true);
+            };
+
+            const handleLogout = () => {
+                setIsLoggedIn(false);
+                setCurrentUser(null);
+                setCurrentPage('landing');
+            };
+
+            const handlePostCreated = () => {
+                // Refresh the current user data
+                const updatedUser = getFromStorage(STORAGE_KEYS.USER);
+                setCurrentUser(updatedUser);
+                navigate('home');
+            };
+
+            const handleVerified = (user) => {
+                setCurrentUser(user);
+            };
+
+            return (
+                <div className="app-container">
+                    {isLoggedIn && currentPage !== 'landing' && (
+                        <nav className="navbar">
+                            <div className="navbar-logo">TrustVerse</div>
+                            <div className="navbar-menu">
+                                <span className={`nav-link ${currentPage === 'home' ? 'active' : ''}`} onClick={() => navigate('home')}>Home</span>
+                                <span className={`nav-link ${currentPage === 'create' ? 'active' : ''}`} onClick={() => navigate('create')}>Create</span>
+                                <span className={`nav-link ${currentPage === 'communities' ? 'active' : ''}`} onClick={() => navigate('communities')}>Communities</span>
+                                <span className={`nav-link ${currentPage === 'messages' ? 'active' : ''}`} onClick={() => navigate('messages')}>Messages</span>
+                                <span className={`nav-link ${currentPage === 'profile' ? 'active' : ''}`} onClick={() => navigate('profile')}>Profile</span>
+                                
+                                <span className={`nav-link ${currentPage === 'verify' ? 'active' : ''}`} onClick={() => navigate('verify')}>
+                                    {currentUser?.verified ? '✓ Verified' : 'Verify'}
+                                </span>
+                                <span className="nav-link" onClick={handleLogout} style={{color: 'var(--trust-warning)'}}>Logout</span>
+                                <span className="nav-link" onClick={() => navigate('settings')}>Settings</span>
+                            </div>
+                        </nav>
+                    )}
+
+                    {currentPage === 'landing' && <LandingPage onNavigate={navigate} />}
+                    {currentPage === 'login' && <AuthPage type="login" onNavigate={navigate} onLogin={handleLogin} />}
+                    {currentPage === 'signup' && <AuthPage type="signup" onNavigate={navigate} onLogin={handleLogin} />}
+                    {currentPage === 'home' && currentUser && <HomePage currentUser={currentUser} onNavigate={navigate} />}
+                    {currentPage === 'create' && currentUser && <CreatePostPage currentUser={currentUser} onPostCreated={handlePostCreated} onNavigate={navigate} />}
+                    {currentPage === 'communities' && currentUser && <CommunitiesPage currentUser={currentUser} />}
+                    {currentPage === 'messages' && <MessagesPage />}
+                    {currentPage === 'profile' && currentUser && <ProfilePage user={currentUser} />}
+                    {currentPage === 'settings' && currentUser && (<SettingsPage currentUser={currentUser} />)}
+                    {currentPage === 'verify' && currentUser && <VerificationPage currentUser={currentUser} onVerified={handleVerified} />}
+                </div>
+            );
+        };
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
